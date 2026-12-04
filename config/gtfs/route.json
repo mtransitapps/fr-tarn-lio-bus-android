@@ -3,7 +3,31 @@
     "use_route_short_name_for_route_id": true,
     "default_route_long_name_enabled": true,
     "direction_finder_enabled": true,
+    "direction_headsign_cleaners": [
+        {
+            "comment": "Remove all before last ' - ' or ' > '",
+            "regex": "(^.* - |^.* > )"
+            
+        }
+    ],
     "trip_headsign_remove_via": true,
-    "trip_headsign_cleaners": [],
-    "stop_name_cleaners": []
+    "trip_headsign_cleaners_old": [
+        {
+            "regex": "^((?:(?! - )[\\s\\S])*)(\\s+-\\s+)(.+)$",
+            "replacement": "$1: $3",
+            "comment": "Keep 'city: location' (city more important when different than direction)"
+        }
+    ],
+     "trip_headsign_cleaners": [
+        {
+            "comment": "Remove all after the first ' - ' or ' > '", "regex": "( - .*$| > .*$)"
+            
+        }
+    ],
+    "stop_name_cleaners": [
+        {
+            "regex": "^((?:(?! - )[\\s\\S])*)(\\s+-\\s+)(.+)$",
+            "replacement": "$1: $3"
+        }
+    ]
 }
