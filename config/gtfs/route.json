@@ -5,8 +5,8 @@
     "direction_finder_enabled": true,
     "direction_headsign_cleaners": [
         {
-            "comment": "Keep only after last ' - '",
-            "regex": " - .*$"
+            "comment": "Remove all before last ' - ' or ' > '",
+            "regex": "(^.* - |^.* > )"
             
         }
     ],
@@ -20,8 +20,8 @@
     ],
      "trip_headsign_cleaners": [
         {
-            "regex": "^.* - ",
-            "comment": "Remove everything before the last ' - '"
+            "comment": "Remove all after the first ' - ' or ' > '", "regex": "( - .*$| > .*$)"
+            
         }
     ],
     "stop_name_cleaners": [
